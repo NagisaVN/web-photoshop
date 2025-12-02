@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài liệu Dự án - Image Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: white;
+            padding: 40px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 3px solid #6366f1;
+            margin-bottom: 40px;
+        }
+        
+        .cover h1 {
+            font-size: 3em;
+            color: #6366f1;
+            margin-bottom: 10px;
+        }
+        
+        .cover p {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .cover .date {
+            font-size: 1em;
+            color: #999;
+        }
+        
+        h2 {
+            font-size: 1.8em;
+            color: #6366f1;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #6366f1;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.3em;
+            color: #4f46e5;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .feature-box {
+            background: #f3f4f6;
+            border-left: 4px solid #6366f1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .feature-box h4 {
+            color: #6366f1;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th {
+            background: #6366f1;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        .section {
+            page-break-inside: avoid;
+            margin-bottom: 30px;
+        }
+        
+        .tech-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .tech-item {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ec4899;
+        }
+        
+        .tech-item strong {
+            color: #6366f1;
+        }
+        
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cover Page -->
+        <div class="cover">
+            <h1>🖼️ Image Editor</h1>
+            <p>Công cụ chỉnh sửa ảnh trực tuyến</p>
+            <p class="date">Ngày tạo: 22/11/2025</p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="section">
+            <h2>📋 Mục lục</h2>
+            <ol>
+                <li>Giới thiệu dự án</li>
+                <li>Tính năng chính</li>
+                <li>Công nghệ sử dụng</li>
+                <li>Cấu trúc dự án</li>
+                <li>Hướng dẫn sử dụng</li>
+                <li>Thuật toán xử lý ảnh</li>
+                <li>Những cải tiến tương lai</li>
+            </ol>
+        </div>
+
+        <!-- Introduction -->
+        <div class="section">
+            <h2>📖 1. Giới thiệu dự án</h2>
+            <p>
+                <strong>Image Editor</strong> là một ứng dụng web hiện đại dùng để chỉnh sửa ảnh trực tuyến. 
+                Được phát triển bằng <span class="highlight">HTML5, CSS3 và JavaScript</span>, ứng dụng này 
+                cung cấp các công cụ chuyên nghiệp để xử lý hình ảnh mà không cần cài đặt phần mềm bổ sung.
+            </p>
+            <p>
+                Dự án này được thiết kế với giao diện thân thiện, responsive design, và hiệu suất tối ưu. 
+                Tất cả xử lý ảnh được thực hiện trực tiếp trên trình duyệt của người dùng, đảm bảo an toàn 
+                và bảo mật dữ liệu.
+            </p>
+        </div>
+
+        <!-- Features -->
+        <div class="section">
+            <h2>✨ 2. Tính năng chính</h2>
+            
+            <h3>📁 Upload & Quản lý ảnh</h3>
+            <div class="feature-box">
+                <h4>Tính năng:</h4>
+                <ul>
+                    <li>Upload ảnh bằng click hoặc kéo & thả</li>
+                    <li>Hiển thị thông tin ảnh (kích thước: width × height)</li>
+                    <li>Canvas lớn (500-700px) để dễ chỉnh sửa</li>
+                </ul>
+            </div>
+
+            <h3>🎨 Hiệu ứng chỉnh sửa cơ bản</h3>
+            <div class="feature-box">
+                <h4>Tính năng:</h4>
+                <ul>
+                    <li><strong>💨 Làm mờ (Blur)</strong>: 0-20px</li>
+                    <li><strong>⚫ Chuyển đen trắng (Grayscale)</strong>: 0-100%</li>
+                    <li><strong>☀️ Điều chỉnh độ sáng (Brightness)</strong>: 50-150%</li>
+                    <li><strong>🔲 Tương phản (Contrast)</strong>: 50-150%</li>
+                    <li><strong>↔️ Lật ảnh (Flip)</strong>: Lật ngang</li>
+                    <li><strong>🔄 Xoay ảnh (Rotate)</strong>: 90°, 180°, 270°, 360°</li>
+                </ul>
+            </div>
+
+            <h3>🔧 Công cụ nâng cao</h3>
+            <div class="feature-box">
+                <h4>Xóa khuyết điểm (Blemish Remover):</h4>
+                <ul>
+                    <li>Điều chỉnh kích thước cọ: 5-50px</li>
+                    <li>Độ trong suốt: 10-100%</li>
+                    <li>Undo bước trước</li>
+                    <li>Reset về trạng thái gốc</li>
+                    <li>Sử dụng healing brush để phủ khuyết điểm tự động</li>
+                </ul>
+            </div>
+
+            <h3>🔍 Zoom & Điều chỉnh</h3>
+            <div class="feature-box">
+                <h4>Tính năng:</h4>
+                <ul>
+                    <li>Zoom in/out: 50% - 400%</li>
+                    <li>Thanh trượt zoom để điều chỉnh</li>
+                    <li>Vừa màn hình (Auto-fit)</li>
+                    <li>Zoom bằng chuột: Ctrl + Cuộn chuột</li>
+                </ul>
+            </div>
+
+            <h3>🎯 Xử lý Background</h3>
+            <div class="feature-box">
+                <h4>Cắt Background (Chroma Key):</h4>
+                <ul>
+                    <li>Phát hiện background xanh lá, xanh dương, trắng, xám</li>
+                    <li>Lấy samples từ border ảnh</li>
+                    <li>Làm mịn cạnh (edge smoothing)</li>
+                    <li>Kết quả transparent (PNG)</li>
+                </ul>
+                <h4 style="margin-top: 15px;">Làm mờ Background:</h4>
+                <ul>
+                    <li>Gaussian blur kernel</li>
+                    <li>Độ mờ: 0-20px</li>
+                    <li>Giữ nguyên vật thể chính</li>
+                </ul>
+            </div>
+
+            <h3>⬇️ Xuất file</h3>
+            <div class="feature-box">
+                <h4>Tính năng:</h4>
+                <ul>
+                    <li>Tải ảnh đã chỉnh sửa dạng PNG</li>
+                    <li>Tên file có timestamp tự động</li>
+                    <li>Lưu tất cả hiệu ứng (blur, brightness, contrast, etc.)</li>
+                </ul>
+            </div>
+
+            <h3>🔄 Khác</h3>
+            <div class="feature-box">
+                <h4>Tính năng:</h4>
+                <ul>
+                    <li>Reset tất cả về trạng thái gốc</li>
+                    <li>Responsive design - hoạt động trên desktop, tablet, mobile</li>
+                    <li>Giao diện gradient hiện đại</li>
+                    <li>Hiển thị real-time preview</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="section">
+            <h2>💻 3. Công nghệ sử dụng</h2>
+            
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>HTML5</strong>
+                    <p>Cấu trúc semantic, Canvas API, File API</p>
+                </div>
+                <div class="tech-item">
+                    <strong>CSS3</strong>
+                    <p>Flexbox, Grid, Gradient, Animation, Responsive</p>
+                </div>
+                <div class="tech-item">
+                    <strong>JavaScript (Vanilla)</strong>
+                    <p>Canvas manipulation, Event handling, DOM API</p>
+                </div>
+                <div class="tech-item">
+                    <strong>Image Processing</strong>
+                    <p>Gaussian Blur, Edge Detection, Chroma Key</p>
+                </div>
+            </div>
+
+            <p><strong>Không sử dụng:</strong> Không phụ thuộc vào thư viện ngoài, toàn bộ là vanilla JavaScript</p>
+        </div>
+
+        <!-- Project Structure -->
+        <div class="section">
+            <h2>📁 4. Cấu trúc dự án</h2>
+            
+            <pre style="background: #f3f4f6; padding: 20px; border-radius: 5px; overflow-x: auto;">
+code/
+├── index.html              # File HTML chính
+├── styles.css              # Stylesheet (CSS)
+├── script.js               # Logic chính (JavaScript)
+└── project_documentation.html  # Tài liệu này
+            </pre>
+
+            <h3>File HTML (index.html)</h3>
+            <p>
+                Chứa cấu trúc của ứng dụng với các section chính: upload, preview, controls, 
+                zoom controls, blemish tools, background tools.
+            </p>
+
+            <h3>File CSS (styles.css)</h3>
+            <p>
+                Định nghĩa toàn bộ giao diện, bao gồm:
+            </p>
+            <ul>
+                <li>CSS Variables cho màu sắc và hiệu ứng</li>
+                <li>Flexbox và Grid layout</li>
+                <li>Gradient backgrounds</li>
+                <li>Responsive media queries</li>
+                <li>Animations và transitions</li>
+            </ul>
+
+            <h3>File JavaScript (script.js)</h3>
+            <p>
+                Hơn 550 dòng code thực hiện toàn bộ logic xử lý ảnh:
+            </p>
+            <ul>
+                <li>Upload & file handling</li>
+                <li>Canvas manipulation</li>
+                <li>Filter effects (blur, brightness, contrast, grayscale)</li>
+                <li>Geometric transforms (flip, rotate)</li>
+                <li>Blemish removal (healing brush)</li>
+                <li>Zoom controls</li>
+                <li>Background removal (Chroma Key)</li>
+                <li>Background blur (Gaussian)</li>
+                <li>Download functionality</li>
+            </ul>
+        </div>
+
+        <!-- User Guide -->
+        <div class="section">
+            <h2>🚀 5. Hướng dẫn sử dụng</h2>
+
+            <h3>Bước 1: Upload ảnh</h3>
+            <ol>
+                <li>Nhấp vào khu vực "📁 Chọn ảnh từ máy tính" hoặc kéo & thả ảnh</li>
+                <li>Chọn file ảnh từ máy tính của bạn</li>
+                <li>Ảnh sẽ tự động hiển thị trong khu vực xem trước</li>
+            </ol>
+
+            <h3>Bước 2: Chỉnh sửa hiệu ứng cơ bản</h3>
+            <ol>
+                <li>Sử dụng các slider trên bên phải để điều chỉnh</li>
+                <li>Blur (0-20px), Grayscale (0-100%), Brightness (50-150%), Contrast (50-150%)</li>
+                <li>Thay đổi sẽ được preview real-time</li>
+            </ol>
+
+            <h3>Bước 3: Lật và Xoay</h3>
+            <ol>
+                <li>Nhấp "↔️ Lật ảnh" để lật ngang</li>
+                <li>Nhấp "🔄 Xoay ảnh" để xoay 90° (có thể nhấp nhiều lần)</li>
+            </ol>
+
+            <h3>Bước 4: Zoom</h3>
+            <ol>
+                <li>Sử dụng nút ➖ ➕ để zoom in/out</li>
+                <li>Hoặc kéo thanh trượt zoom</li>
+                <li>Hoặc giữ Ctrl + cuộn chuột</li>
+                <li>Nhấp "📐 Vừa màn hình" để auto-fit</li>
+            </ol>
+
+            <h3>Bước 5: Xóa khuyết điểm</h3>
+            <ol>
+                <li>Nhấp "✏️ Xóa khuyết điểm" để bật chế độ vẽ</li>
+                <li>Điều chỉnh kích thước cọ (5-50px)</li>
+                <li>Vẽ lên khuyết điểm muốn xóa</li>
+                <li>Nhấp "↶ Undo" để quay lại, hoặc "🔄 Reset" để reset</li>
+            </ol>
+
+            <h3>Bước 6: Xử lý Background</h3>
+            <ol>
+                <li>Nhấp "✂️ Cắt background" để loại bỏ background</li>
+                <li>Điều chỉnh slider "Độ làm mờ background" (0-20px)</li>
+                <li>Nhấp "💨 Làm mờ background" để áp dụng</li>
+                <li>Nhấp "🔄 Reset" để khôi phục ảnh gốc</li>
+            </ol>
+
+            <h3>Bước 7: Tải xuống</h3>
+            <ol>
+                <li>Nhấp "⬇️ Tải xuống" để lưu ảnh</li>
+                <li>Ảnh sẽ được lưu dạng PNG với timestamp</li>
+                <li>Tất cả hiệu ứng sẽ được lưu</li>
+            </ol>
+        </div>
+
+        <!-- Image Processing Algorithms -->
+        <div class="section">
+            <h2>🔬 6. Thuật toán xử lý ảnh</h2>
+
+            <h3>Gaussian Blur</h3>
+            <p>
+                Sử dụng Gaussian kernel để tạo hiệu ứng mờ tự nhiên. 
+                Công thức: $G(x,y) = \frac{1}{2\pi\sigma^2} e^{-\frac{x^2+y^2}{2\sigma^2}}$
+            </p>
+
+            <h3>Healing Brush (Xóa khuyết điểm)</h3>
+            <p>
+                Thuật toán lấy average màu từ pixel xung quanh khuyết điểm, 
+                sau đó áp dụng gradient falloff để phủ khuyết điểm một cách tự nhiên.
+            </p>
+
+            <h3>Chroma Key (Cắt Background)</h3>
+            <p>
+                Quét tất cả border pixels để tìm màu dominant. 
+                So sánh khoảng cách màu với background color và threshold, 
+                kết hợp với saturation detection để phát hiện background chính xác.
+            </p>
+
+            <h3>Edge Smoothing</h3>
+            <p>
+                Sau khi cắt background, áp dụng edge smoothing bằng cách 
+                lấy average alpha của neighboring pixels ở cạnh transition.
+            </p>
+
+            <h3>Filter Effects</h3>
+            <table>
+                <tr>
+                    <th>Hiệu ứng</th>
+                    <th>Công thức</th>
+                </tr>
+                <tr>
+                    <td>Grayscale</td>
+                    <td>Gray = 0.299R + 0.587G + 0.114B</td>
+                </tr>
+                <tr>
+                    <td>Brightness</td>
+                    <td>RGB × (brightness/100)</td>
+                </tr>
+                <tr>
+                    <td>Contrast</td>
+                    <td>RGB = (RGB - 128) × (contrast/100) + 128</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Future Improvements -->
+        <div class="section">
+            <h2>🚀 7. Những cải tiến tương lai</h2>
+
+            <h3>Tính năng mới có thể thêm:</h3>
+            <ul>
+                <li>✅ <strong>Crop tool</strong>: Cắt khung hình tùy ý</li>
+                <li>✅ <strong>Magic Wand</strong>: Lựa chọn vùng tự động</li>
+                <li>✅ <strong>Color Picker</strong>: Chọn màu từ ảnh</li>
+                <li>✅ <strong>Resize</strong>: Thay đổi kích thước ảnh</li>
+                <li>✅ <strong>Filters</strong>: Thêm preset filters (Sepia, Vintage, etc.)</li>
+                <li>✅ <strong>Text overlay</strong>: Thêm text lên ảnh</li>
+                <li>✅ <strong>Undo/Redo history</strong>: Lịch sử chi tiết</li>
+                <li>✅ <strong>Local storage</strong>: Lưu dự án tạm thời</li>
+                <li>✅ <strong>Batch processing</strong>: Xử lý nhiều ảnh cùng lúc</li>
+                <li>✅ <strong>AI background removal</strong>: Dùng TensorFlow.js</li>
+            </ul>
+
+            <h3>Cải tiến performance:</h3>
+            <ul>
+                <li>🔧 Web Workers cho xử lý ảnh nặng</li>
+                <li>🔧 Tối ưu hóa thuật toán blur</li>
+                <li>🔧 Caching cho các bộ filters thường dùng</li>
+            </ul>
+        </div>
+
+        <!-- Summary -->
+        <div class="section">
+            <h2>📌 Kết luận</h2>
+            <p>
+                <strong>Image Editor</strong> là một ứng dụng hoàn chỉnh để chỉnh sửa ảnh trực tuyến. 
+                Với giao diện thân thiện, các tính năng mạnh mẽ, và hiệu suất tối ưu, 
+                ứng dụng này phù hợp cho cả người dùng cơ bản lẫn những người cần chỉnh sửa chuyên nghiệp.
+            </p>
+            <p>
+                Được phát triển 100% bằng vanilla JavaScript mà không sử dụng thư viện ngoài, 
+                dự án này thể hiện khả năng xử lý ảnh cơ bản và nâng cao, 
+                kèm theo giao diện responsive hiện đại.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Image Editor | Công cụ chỉnh sửa ảnh trực tuyến</p>
+            <p>Phát triển bằng HTML5, CSS3, JavaScript</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-print when page loads (optional)
+        // window.print();
+    </script>
+</body>
+</html>

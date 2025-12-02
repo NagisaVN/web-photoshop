@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chỉnh Sửa Ảnh - Image Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ Chỉnh Sửa Ảnh</h1>
+            <p>Công cụ chỉnh sửa ảnh trực tuyến</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-box">
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <label for="imageInput" class="upload-label">
+                        <span>📁 Chọn ảnh từ máy tính</span>
+                        <small>Kéo & thả hoặc nhấp để chọn</small>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Main Editing Area -->
+            <div class="editor-wrapper">
+                <!-- Canvas/Preview Area -->
+                <section class="preview-section">
+                    <div class="preview-header">
+                        <h2>Xem trước ảnh</h2>
+                        <p class="image-info" id="imageInfo"></p>
+                    </div>
+                    <div class="preview-container" id="previewContainer">
+                        <canvas id="editCanvas" class="edit-canvas" style="display: none;"></canvas>
+                        <img id="preview" src="" alt="Xem trước ảnh" class="preview-image">
+                        <div class="no-image-placeholder">
+                            <p>Chưa chọn ảnh</p>
+                        </div>
+                    </div>
+                    <!-- Zoom Controls -->
+                    <div class="zoom-controls" id="zoomControls" style="display: none;">
+                        <h3>🔍 Điều chỉnh zoom</h3>
+                        <div class="zoom-buttons">
+                            <button id="zoomOutBtn" class="zoom-btn">➖</button>
+                            <span class="zoom-percentage" id="zoomPercentage">100%</span>
+                            <button id="zoomInBtn" class="zoom-btn">➕</button>
+                        </div>
+                        <input type="range" id="zoomSlider" min="50" max="400" value="100" step="10">
+                        <button id="fitScreenBtn" class="fit-screen-btn">📐 Vừa màn hình</button>
+                    </div>
+
+                    <!-- Background Tools -->
+                    <div class="background-tools" id="backgroundTools" style="display: none;">
+                        <h3>🎯 Công cụ xử lý background</h3>
+                        <div class="tool-group">
+                            <label for="bgBlurSlider">
+                                <span>Độ làm mờ background:</span>
+                                <span class="value-display" id="bgBlurValue">0</span>
+                            </label>
+                            <input type="range" id="bgBlurSlider" min="0" max="20" value="0" step="1">
+                        </div>
+                        <div class="tool-buttons">
+                            <button id="removeBgBtn" class="tool-btn">✂️ Cắt background</button>
+                            <button id="blurBgBtn" class="tool-btn">💨 Làm mờ background</button>
+                            <button id="resetBgBtn" class="tool-btn">🔄 Reset</button>
+                        </div>
+                        <p class="tool-info">Lưu ý: Cắt background sử dụng AI phát hiện cạnh. Có thể cần tinh chỉnh lại.</p>
+                    </div>
+
+                    <!-- Blemish Remover Tools -->
+                    <div class="blemish-tools" id="blemishTools" style="display: none;">
+                        <h3>🎨 Công cụ xóa khuyết điểm</h3>
+                        <div class="tool-group">
+                            <label for="brushSize">
+                                <span>Kích thước cọ:</span>
+                                <span class="value-display" id="brushSizeValue">10</span>
+                            </label>
+                            <input type="range" id="brushSize" min="5" max="50" value="10" step="1">
+                        </div>
+                        <div class="tool-group">
+                            <label for="brushOpacity">
+                                <span>Độ trong suốt:</span>
+                                <span class="value-display" id="brushOpacityValue">100%</span>
+                            </label>
+                            <input type="range" id="brushOpacity" min="10" max="100" value="100" step="10">
+                        </div>
+                        <div class="tool-buttons">
+                            <button id="blemishBtn" class="tool-btn active">✏️ Xóa khuyết điểm</button>
+                            <button id="undoBlemishBtn" class="tool-btn">↶ Undo</button>
+                            <button id="resetBlemishBtn" class="tool-btn">🔄 Reset</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Controls Panel -->
+                <section class="controls-section">
+                    <h2>Công cụ chỉnh sửa</h2>
+                    
+                    <!-- Blur Control -->
+                    <div class="control-group">
+                        <label for="blurSlider">
+                            <span>💨 Làm mờ (blur)</span>
+                            <span class="value-display" id="blurValue">0</span>
+                        </label>
+                        <input type="range" id="blurSlider" min="0" max="20" value="0" step="1">
+                    </div>
+
+                    <!-- Grayscale Control -->
+                    <div class="control-group">
+                        <label for="grayscaleSlider">
+                            <span>⚫ Chuyển đen trắng (grayscale)</span>
+                            <span class="value-display" id="grayscaleValue">0%</span>
+                        </label>
+                        <input type="range" id="grayscaleSlider" min="0" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Brightness Control -->
+                    <div class="control-group">
+                        <label for="brightnessSlider">
+                            <span>☀️ Tăng/giảm độ sáng (brightness)</span>
+                            <span class="value-display" id="brightnessValue">100%</span>
+                        </label>
+                        <input type="range" id="brightnessSlider" min="50" max="150" value="100" step="1">
+                    </div>
+
+                    <!-- Contrast Control -->
+                    <div class="control-group">
+                        <label for="contrastSlider">
+                            <span>🔲 Tăng/giảm độ tương phản (contrast)</span>
+                            <span class="value-display" id="contrastValue">100%</span>
+                        </label>
+                        <input type="range" id="contrastSlider" min="50" max="150" value="100" step="1">
+                    </div>
+
+                    <!-- Toggle Buttons -->
+                    <div class="button-group">
+                        <button id="flipBtn" class="toggle-btn">↔️ Lật ảnh (flip)</button>
+                        <button id="rotateBtn" class="toggle-btn">🔄 Xoay ảnh (rotate)</button>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="button-group">
+                        <button id="resetBtn" class="action-btn reset-btn">🔄 Đặt lại</button>
+                        <button id="downloadBtn" class="action-btn download-btn">⬇️ Tải xuống</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Image Editor | Công cụ chỉnh sửa ảnh trực tuyến</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

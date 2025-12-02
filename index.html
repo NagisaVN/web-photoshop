@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Editor App - Chỉnh Sửa Ảnh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📷 Photo Editor App Learn To Success</h1>
+            <p>Ứng Dụng Chỉnh Sửa Ảnh Cơ Bản</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <div class="image-container">
+                    <img id="preview" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=600&fit=crop" alt="Preview">
+                </div>
+                <div class="image-info">
+                    <p id="filters-info">Bộ lọc mặc định</p>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls-section">
+                <div class="control-group">
+                    <h3>1. Chọn và Tải Ảnh từ Máy Tính Lên</h3>
+                    <input type="file" id="imageInput" accept="image/*" class="file-input">
+                </div>
+
+                <div class="control-group">
+                    <h3>3. Các Nút Chỉnh Sửa Đơn Giản (Chọn ít nhất 3 trong số sau):</h3>
+                    
+                    <div class="filters-container">
+                        <!-- Blur -->
+                        <div class="filter-item">
+                            <label for="blur">Làm Mờ (Blur)</label>
+                            <div class="slider-wrapper">
+                                <input type="range" id="blur" min="0" max="20" value="0" class="slider">
+                                <span class="value-display" id="blurValue">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Grayscale -->
+                        <div class="filter-item">
+                            <label for="grayscale">Chuyển Đen Trắng (Grayscale)</label>
+                            <div class="slider-wrapper">
+                                <input type="range" id="grayscale" min="0" max="100" value="0" class="slider">
+                                <span class="value-display" id="grayscaleValue">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Brightness -->
+                        <div class="filter-item">
+                            <label for="brightness">Tăng/Giảm Độ Sáng (Brightness)</label>
+                            <div class="slider-wrapper">
+                                <input type="range" id="brightness" min="50" max="150" value="100" class="slider">
+                                <span class="value-display" id="brightnessValue">100%</span>
+                            </div>
+                        </div>
+
+                        <!-- Contrast -->
+                        <div class="filter-item">
+                            <label for="contrast">Tăng/Giảm Độ Tương Phản (Contrast)</label>
+                            <div class="slider-wrapper">
+                                <input type="range" id="contrast" min="50" max="150" value="100" class="slider">
+                                <span class="value-display" id="contrastValue">100%</span>
+                            </div>
+                        </div>
+
+                        <!-- Flip -->
+                        <div class="filter-item">
+                            <label>Lật Ảnh (Flip)</label>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="flipHorizontal">⬅️ Lật Ngang</button>
+                                <button class="btn btn-secondary" id="flipVertical">⬆️ Lật Dọc</button>
+                            </div>
+                        </div>
+
+                        <!-- Rotate -->
+                        <div class="filter-item">
+                            <label>Xoay (Rotate)</label>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="rotateLeft">⤴️ Xoay Trái</button>
+                                <button class="btn btn-secondary" id="rotateRight">⤵️ Xoay Phải</button>
+                            </div>
+                        </div>
+
+                        <!-- Bóp Mặt -->
+                        <div class="filter-item">
+                            <label for="faceSlim">Bóp Mặt (Face Slim)</label>
+                            <div class="slider-wrapper">
+                                <input type="range" id="faceSlim" min="50" max="150" value="100" class="slider">
+                                <span class="value-display" id="faceSlimValue">100%</span>
+                            </div>
+                        </div>
+
+                        <!-- Bóp Chân -->
+                        <div class="filter-item">
+                            <label for="legSlim">Bóp Chân (Leg Slim)</label>
+                            <div class="slider-wrapper">
+                                <input type="range" id="legSlim" min="50" max="150" value="100" class="slider">
+                                <span class="value-display" id="legSlimValue">100%</span>
+                            </div>
+                        </div>
+
+                        <!-- Xóa Mụn -->
+                        <div class="filter-item">
+                            <label>Xóa Mụn (Spot Remover)</label>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="spotRemoverBtn">🎯 Bật Xóa Mụn</button>
+                                <button class="btn btn-secondary" id="spotRemoverReset">✖️ Hủy Xóa Mụn</button>
+                            </div>
+                            <canvas id="spotCanvas" style="display: none; max-width: 100%; margin-top: 10px; border: 1px solid #ddd; border-radius: 8px; cursor: crosshair;"></canvas>
+                            <p id="spotHint" class="info-text" style="margin-top: 10px; display: none;">Nhấp vào các vị trí có mụn để xóa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>4. Tải Ảnh Sau Khi Chỉnh Sửa (Jpg Hoặc Png)</h3>
+                    <button class="btn btn-primary" id="downloadBtn">💾 Tải Ảnh Về Máy</button>
+                </div>
+
+                <div class="control-group">
+                    <h3>5. Giao Diện Thân Thiện Với Người Sử Dụng</h3>
+                    <button class="btn btn-secondary" id="resetBtn">🔄 Đặt Lại Mặc Định</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas for processing (hidden) -->
+    <canvas id="canvas" style="display: none;"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
